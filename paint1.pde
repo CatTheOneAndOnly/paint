@@ -9,58 +9,51 @@ color white = #FFFFFF;
 //variables for color selections
 color selectedColor;
 
+//button configuration
+int numButtons = 3;
+int buttonX = 100;
+int buttonDiameter = 100;
+int[] buttonY = {100, 300, 500};
+color[] buttonColors;
+
 void setup() {
   size(800, 800);
   strokeWeight(5);
   stroke(darkestBrown);
   selectedColor = darkBrown;
+
+  buttonColors = new color[]{lightBrown, mediumBrown, darkBrown};
 } //setup end ====================
 
 void draw() {
   background(cream);
-  
+
   //buttons
-  if (dist(100, 100, mouseX, mouseY) <50) {
-  stroke(white);
-  } else {
-  stroke(darkestBrown);
-}
-  fill(lightBrown);
-  circle(100, 100, 100);
-  
- if (dist(100, 300, mouseX, mouseY) <50) {
-  stroke(white);
-  } else {
-  stroke(darkestBrown);
-}
-  fill(mediumBrown);
-  circle(100, 300, 100);
-  
- if (dist(100, 500, mouseX, mouseY) <50) {
-  stroke(white);
-  } else {
-  stroke(darkestBrown);
-}
-  fill(darkBrown);
-  circle(100, 500, 100);
-  
+  for (int i = 0; i < numButtons; i++) {
+    drawButton(buttonX, buttonY[i], buttonDiameter, buttonColors[i]);
+  }
+
   //indicator
   stroke(darkestBrown);
   fill(selectedColor);
   square(300, 100, 400);
 } //end of draw =========================
 
+// Draws a circular color button with a hover highlight effect.
+void drawButton(int x, int y, int diameter, color btnColor) {
+  if (dist(x, y, mouseX, mouseY) < diameter / 2) {
+    stroke(white);
+  } else {
+    stroke(darkestBrown);
+  }
+  fill(btnColor);
+  circle(x, y, diameter);
+}
 
 void mouseReleased() {
-  if (dist(100, 100, mouseX, mouseY) <50) {
-    selectedColor = lightBrown;
-  }
-  
-  if (dist(100, 300, mouseX, mouseY) <50) {
-    selectedColor = mediumBrown;
-  }
-  
-  if (dist(100, 500, mouseX, mouseY) <50) {
-    selectedColor = darkBrown;
+  for (int i = 0; i < numButtons; i++) {
+    if (dist(buttonX, buttonY[i], mouseX, mouseY) < buttonDiameter / 2) {
+      selectedColor = buttonColors[i];
+    }
   }
 } //end mouseReleased ===================
